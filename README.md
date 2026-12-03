@@ -2,8 +2,7 @@
 
 A plain static site: every page is an HTML file, there is no build step. Edit a file, commit, and GitHub Pages publishes it, usually within a minute or two.
 
-- Final address: **https://www.robrolfeportfolio.com/** (once the custom domain below is switched on)
-- Preview address until then: https://rrolfe.github.io/portfolio/
+- Address: **https://www.robrolfeportfolio.com/**. The custom domain is set in Settings > Pages and kept in the `CNAME` file (do not delete it). `https://rrolfe.github.io/portfolio/` forwards there.
 
 ## Layout
 
@@ -20,8 +19,8 @@ Pages link to each other with relative paths, so the folder works from any addre
 
 ## Pointing robrolfeportfolio.com here
 
-1. In this repository: Settings > Pages > Custom domain, enter `www.robrolfeportfolio.com`, Save (GitHub adds a `CNAME` file). Do this before touching DNS.
-2. At the domain's DNS (Squarespace Domains > the domain > DNS > DNS Settings): delete the records that point the website at Squarespace (leave email records alone), then add
+1. Done Dec 3 2026: Settings > Pages > Custom domain is `www.robrolfeportfolio.com` (GitHub added the `CNAME` file). This comes before any DNS change.
+2. At the domain's DNS (Squarespace Domains > the domain): under Domain Nameservers, use Squarespace nameservers (the domain also listed an older dns1-4.p05.nsone.net set, which keeps the DNS Settings records from going live); then under DNS Settings delete the "Squarespace Defaults" records (the domain has no email records), then add
    - four `A` records, host `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    - one `CNAME` record, host `www`, pointing to `rrolfe.github.io`
 3. When Pages shows the DNS check passed, tick "Enforce HTTPS" (it can take a while to appear).
