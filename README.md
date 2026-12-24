@@ -12,7 +12,7 @@ A plain static site: every page is an HTML file, there is no build step. Edit a 
 - `assets/img/` holds the images. Large ones come as a pair: the full-size file and a `-800w` copy that phones load. Keep both when swapping an image.
 - `assets/og/` holds the 1200x630 share images used when a link is pasted into LinkedIn, iMessage, Slack and so on.
 - `assets/site.css` and `assets/site.js` hold the styles and the filter, search and image viewer. The pages work without the script.
-- The visit counter (GoatCounter) is the first block of `assets/site.js`. It stays off, and the footer note stays hidden, until `SITE_CODE` is filled in. A link ending in `?v=abc` opens the site normally and is also counted as `link-abc`. To leave out your own visits, open the site once in each browser you use with `#toggle-goatcounter` on the end of the address.
+- The visit counter (GoatCounter) is the first block of `assets/site.js`. It is on, and reports to robrolfe.goatcounter.com. Emptying `SITE_CODE` turns it off and hides the footer note. A link ending in `?v=abc` opens the site normally and is also counted as `link-abc`. To leave out your own visits, open the site once in each browser you use with `#toggle-goatcounter` on the end of the address.
 - `sitemap.xml`, `robots.txt` and `404.html` are for search engines and missing pages.
 - `.nojekyll` tells GitHub to publish the files as they are.
 

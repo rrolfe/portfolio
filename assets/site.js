@@ -1,9 +1,9 @@
-/* Visit counter (GoatCounter, no cookies). Off while SITE_CODE is empty: put the
-   code from <code>.goatcounter.com between the quotes to turn it on. It runs only
+/* Visit counter (GoatCounter, no cookies). Off while SITE_CODE is empty; holds the
+   account name from <name>.goatcounter.com. It runs only
    on robrolfeportfolio.com. A link ending in ?v=abc also counts as "link-abc". */
 (() => {
   'use strict';
-  const SITE_CODE = '';
+  const SITE_CODE = 'robrolfe';
   if (!/^[a-z0-9-]+$/.test(SITE_CODE)) return;
   if (!/(^|\.)robrolfeportfolio\.com$/.test(location.hostname)) return;
   const tag = (new URLSearchParams(location.search).get('v') || '').toLowerCase();
