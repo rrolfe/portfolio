@@ -1,3 +1,27 @@
+/* Visit counter (GoatCounter, no cookies). Off while SITE_CODE is empty: put the
+   code from <code>.goatcounter.com between the quotes to turn it on. It runs only
+   on robrolfeportfolio.com. A link ending in ?v=abc also counts as "link-abc". */
+(() => {
+  'use strict';
+  const SITE_CODE = '';
+  if (!/^[a-z0-9-]+$/.test(SITE_CODE)) return;
+  if (!/(^|\.)robrolfeportfolio\.com$/.test(location.hostname)) return;
+  const tag = (new URLSearchParams(location.search).get('v') || '').toLowerCase();
+  const counter = document.createElement('script');
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  counter.dataset.goatcounter = `https://${SITE_CODE}.goatcounter.com/count`;
+  if (/^[a-z0-9-]{1,20}$/.test(tag)) {
+    counter.addEventListener('load', () => {
+      window.goatcounter?.count?.({ event: true, path: `link-${tag}`, title: `Link ${tag}` });
+    });
+  }
+  document.head.append(counter);
+  const note = document.createElement('span');
+  note.textContent = 'THIS SITE COUNTS VISITS, WITHOUT COOKIES';
+  document.querySelector('.footer')?.lastElementChild?.before(note);
+})();
+
 /* Project filter, search and media lightbox. Pages work without this file. */
 (() => {
   'use strict';
