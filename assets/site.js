@@ -146,7 +146,8 @@
         start: new Date().toISOString(),
         returning: returning,
         tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
-        device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone or tablet' : 'computer',
+        // iPads, and iPhones asking for the desktop site, call themselves a Mac; no Mac has a touch screen
+        device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'phone or tablet' : 'computer',
         ref: document.referrer && document.referrer.indexOf(location.host) === -1 ? document.referrer : '',
         pages: [],
         last: Date.now()
