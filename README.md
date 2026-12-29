@@ -13,6 +13,7 @@ A plain static site: every page is an HTML file, there is no build step. Edit a 
 - `assets/og/` holds the 1200x630 share images used when a link is pasted into LinkedIn, iMessage, Slack and so on.
 - `assets/site.css` and `assets/site.js` hold the styles and the filter, search and image viewer. The pages work without the script.
 - The visit counter (GoatCounter) is the first block of `assets/site.js`. It is on, and reports to robrolfe.goatcounter.com. Emptying `SITE_CODE` turns it off and hides the footer note. A link ending in `?v=abc` opens the site normally and is also counted as `link-abc`. To leave out your own visits, open the site once in each browser you use with `#toggle-goatcounter` on the end of the address.
+- Resume link alerts are the last block of `assets/site.js`. When someone arrives from a coded link (`?v=abc`), it reports the pages they view and their active time to the Google Apps Script at `ENDPOINT`, which emails Rob. Codes must be 2 to 12 letters or numbers, with no hyphens. The code is remembered in that browser for 30 days. To leave out your own visits, open the site once in each browser you use with `?notrack` on the end of the address (`?track` turns it back on).
 - `sitemap.xml`, `robots.txt` and `404.html` are for search engines and missing pages.
 - `.nojekyll` tells GitHub to publish the files as they are.
 
