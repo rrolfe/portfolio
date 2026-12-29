@@ -172,7 +172,9 @@
       segStart = visible() ? Date.now() : null;
       save();
     }
-    function send() {
+    // left = they closed, hid or moved off the page, so the summary email need not wait as long
+    function send(left) {
+      visit.left = !!left;
       save();
       var body = JSON.stringify(visit);
       try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return; } catch (e) {}
@@ -192,11 +194,11 @@
       window.addEventListener(ev, activity, { passive: true, capture: true });
     });
     document.addEventListener('visibilitychange', function () {
-      if (!visible()) { tick(); segStart = null; send(); }
-      else if (Date.now() - visit.last > IDLE_MS) { newVisit(true); startPage(); }
-      else { lastActive = Date.now(); segStart = Date.now(); activeSinceSend = true; }
+      if (!visible()) { tick(); segStart = null; send(true); }
+      else if (Date.now() - visit.last > IDLE_MS) { newVisit(true); startPage(); send(); }
+      else { lastActive = Date.now(); segStart = Date.now(); activeSinceSend = false; send(); }
     });
-    window.addEventListener('pagehide', function () { tick(); segStart = null; send(); });
+    window.addEventListener('pagehide', function () { tick(); segStart = null; send(true); });
     window.addEventListener('hashchange', function () { tick(); startPage(); activeSinceSend = true; });
     setInterval(function () {
       tick();
