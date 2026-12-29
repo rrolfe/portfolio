@@ -72,3 +72,39 @@
 
 /* No-JS: filter and search need JavaScript, so hide them without it. */
 .no-js .filter-bar,.no-js .result-count{display:none}
+
+/* Frames take the shape of their picture: no mats, no fixed heights, no cropped
+   artwork. The width and height in the HTML reserve the space while images load,
+   so keep them correct when swapping a picture. */
+.media-grid{align-items:start}
+.image-button img{height:auto;max-height:none}
+/* YouTube thumbnails are 4:3 files with black bars baked in; "cover" trims only the bars.
+   is-4x3 marks films that really are 4:3, is-news the one with thicker bars. */
+.video-poster img,.video-poster:hover img{object-fit:cover}
+.video-poster.is-4x3{aspect-ratio:4/3}
+.video-poster.is-news{aspect-ratio:480/252}
+.media-item.wide .video-poster.is-4x3{max-width:720px}
+@media(max-width:1000px){.case-cover{height:auto}.case-cover img{height:auto}.case-cover.is-logo{padding:36px var(--gutter)}}
+@media(max-width:700px){
+.video-poster img,.video-poster:hover img{opacity:1}
+.video-label{display:none}
+.video-link{display:inline-flex;align-items:center;min-height:44px;margin-top:0;font-size:12px}
+.media-item figcaption{font-size:12px}
+.image-button:after{right:0;bottom:-42px;background:none;color:var(--ink)}
+.image-button+figcaption{padding-right:48px;min-height:44px}
+.archive-card .project-image{aspect-ratio:auto;background:none!important}
+.archive-card .project-image img{height:auto}
+.archive-card .project-image.is-logo{aspect-ratio:16/9;background:#151811!important;padding:8%}
+.archive-card .project-image.is-logo img{height:100%}
+.lightbox{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:64px 0 16px}
+.lightbox[open]{display:flex;flex-direction:column}
+.lightbox-content{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lightbox-content img{max-height:100%}
+.lightbox-controls{padding:0 16px}
+}
+/* Phone home grid: pictures of different shapes rest on a shared title line. */
+@supports(grid-template-rows:subgrid){@media(max-width:700px){
+.archive-grid{row-gap:0}
+.archive-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;padding-bottom:28px}
+.archive-card .project-image{align-self:end}
+}}
